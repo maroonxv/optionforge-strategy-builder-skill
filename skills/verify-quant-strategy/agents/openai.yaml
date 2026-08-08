@@ -1,0 +1,6 @@
+interface:
+  display_name: "量化策略验证"
+  short_description: "选择最低成本可信证据并检查回测偏差、市场约束与残余风险"
+  default_prompt: "使用 $verify-quant-strategy 验证量化策略规格、代码或回测证据。"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,6 @@
+interface:
+  display_name: "国内期货策略实现"
+  short_description: "把策略规格落到国内期货合约、日夜盘、换月与框架代码"
+  default_prompt: "使用 $implement-cn-futures-strategy 实现国内期货策略规格。"
+policy:
+  allow_implicit_invocation: false

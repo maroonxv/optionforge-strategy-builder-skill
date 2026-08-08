@@ -1,0 +1,17 @@
+{
+  "name": "quant-strategy-builder",
+  "version": "2.0.0",
+  "description": "面向中国市场的可组合量化策略设计、实现与验证插件。",
+  "author": {
+    "name": "maroonxv",
+    "email": "lauhungzoey@gmail.com"
+  },
+  "homepage": "https://github.com/itsadrianxv/quant-strategy-builder-skill",
+  "repository": "https://github.com/itsadrianxv/quant-strategy-builder-skill",
+  "keywords": [
+    "quantitative-trading",
+    "china-market",
+    "backtest",
+    "strategy-design"
+  ]
+}

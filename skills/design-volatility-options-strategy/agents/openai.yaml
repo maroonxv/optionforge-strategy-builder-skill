@@ -1,0 +1,6 @@
+interface:
+  display_name: "波动率与期权结构设计"
+  short_description: "设计波动率、Greeks、期权收益结构与动态对冲验证路径"
+  default_prompt: "使用 $design-volatility-options-strategy 完成波动率或期权结构策略规格。"
+policy:
+  allow_implicit_invocation: false

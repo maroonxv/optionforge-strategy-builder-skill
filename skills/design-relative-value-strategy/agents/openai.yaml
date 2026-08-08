@@ -1,0 +1,6 @@
+interface:
+  display_name: "相对价值与套利策略设计"
+  short_description: "设计配对、价差、基差和统计套利的多腿关系与失效路径"
+  default_prompt: "使用 $design-relative-value-strategy 完成相对价值或套利策略规格。"
+policy:
+  allow_implicit_invocation: false

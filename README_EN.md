@@ -1,117 +1,107 @@
 # Quant Strategy Builder
 
-[![Validate Skill](https://github.com/maroonxv/quant-strategy-builder-skill/actions/workflows/validate-skill.yml/badge.svg)](https://github.com/maroonxv/quant-strategy-builder-skill/actions/workflows/validate-skill.yml)
 
-English version. Chinese-first repo overview lives in [README.md](README.md).
 
-`quant-strategy-builder` is a reusable agent skill for Codex, Claude Code, and other `SKILL.md`-compatible coding agents. It helps turn a vague market idea into a smaller, safer strategy change set with explicit checks for signal logic, position sizing, risk controls, backtests, and delivery evidence.
+A composable skill set for real quantitative work in China markets: make the return hypothesis explicit, encode venue mechanics, and verify the result with evidence.
 
-This repository is the GitHub-facing wrapper for the installable skill in `skills/quant-strategy-builder/`. The current positioning is China-market-first, with prompt examples and delivery guidance centered on A-shares, ETFs, China futures, and exchange-listed options.
+`quant-strategy-builder` is a Codex / Claude Code plugin, not a market-prediction prompt. The user explicitly invokes one router; the router selects the smallest combination of strategy-style, instrument-implementation, and verification skills.
 
-## Why This Skill Exists
+## 30-second install
 
-Most "quant prompts" stop at brainstorming. This skill is built to help agents:
+Choose one platform path. Installing both copies of the same skills creates duplicates.
 
-- decompose a strategy into universe, data, signal, entry, exit, sizing, risk, execution, and observability
-- detect the active framework before editing code
-- prefer config and existing extension points over unnecessary rewrites
-- choose the cheapest convincing proof for every change
-- deliver structured evidence instead of vague "should work" summaries
-
-## Supported Agents
-
-The same core skill is designed to work across multiple coding agents:
-
-- Codex, via `skills/quant-strategy-builder/agents/openai.yaml`
-- Claude Code, via the same `SKILL.md`
-- other `SKILL.md`-aware runtimes
-
-## Supported Frameworks
-
-Version 1 ships with a framework-agnostic core workflow plus China-market-first adapters for:
-
-- VeighNa / vn.py
-- RQAlpha
-- TqSdk
-- qteasy
-- OptionForge
-
-It also keeps compatibility references for:
-
-- LEAN / QuantConnect
-- Freqtrade
-- Backtrader
-
-If the repo does not match one of these engines, the skill falls back to a generic design-and-verification workflow.
-
-## Install
-
-### Codex
-
-Copy the installable skill directory into your Codex skills folder:
+<details>
+<summary><strong>Codex</strong></summary>
 
 ```powershell
-New-Item -ItemType Directory -Force -Path "$env:CODEX_HOME\\skills" | Out-Null
-Copy-Item -Recurse -Force ".\\skills\\quant-strategy-builder" "$env:CODEX_HOME\\skills\\quant-strategy-builder"
+codex plugin marketplace add itsadrianxv/quant-strategy-builder-skill
+codex plugin add quant-strategy-builder@quant-strategy-builder
 ```
 
-### Claude Code
+Invoke explicitly with `$quant-strategy-builder`.
 
-Copy the same skill directory into your Claude Code user skills folder:
+</details>
+
+<details>
+<summary><strong>Claude Code</strong></summary>
 
 ```powershell
-New-Item -ItemType Directory -Force -Path "$HOME\\.claude\\skills" | Out-Null
-Copy-Item -Recurse -Force ".\\skills\\quant-strategy-builder" "$HOME\\.claude\\skills\\quant-strategy-builder"
+claude plugin marketplace add itsadrianxv/quant-strategy-builder-skill
+claude plugin install quant-strategy-builder@quant-strategy-builder
 ```
 
-If you want the skill to be project-local for Claude Code, copy it into `.claude/skills/quant-strategy-builder/` inside the target repo instead.
+Invoke explicitly with `/quant-strategy-builder:quant-strategy-builder`.
 
-If you prefer to inspect before installing, start with [skills/quant-strategy-builder/SKILL.md](skills/quant-strategy-builder/SKILL.md).
+</details>
 
-## Copy-Paste Prompts
+All skills are explicit-only. Remember the router; advanced users can invoke a specialist directly.
 
-These prompts are intentionally agent-neutral. In Codex, you can explicitly invoke `$quant-strategy-builder`. In Claude Code, ask Claude to use the `quant-strategy-builder` skill with the same task text.
+## Why this set exists
 
-- `Use the quant-strategy-builder skill to turn a CSI 300 mean-reversion idea into a testable strategy with entry and exit rules, volatility-aware sizing, and a focused validation plan.`
-- `Use the quant-strategy-builder skill to adapt my China commodity futures strategy so it handles main-contract rolls, night-session filters, realistic fees, and cleaner risk rules.`
-- `Use the quant-strategy-builder skill to build a 50ETF options income strategy with strike selection, assignment handling, and backtest evidence.`
-- `Use the quant-strategy-builder skill to review this Backtrader strategy and tell me whether the A-share timing signal, sizing, and analyzer setup are aligned or fighting each other.`
-- `Use the quant-strategy-builder skill to port this OptionForge strategy idea into the right domain, config, and test surfaces while keeping the editable surface small.`
+Quant strategy failures usually come from a broken decision chain:
+
+- a vague idea never becomes a falsifiable strategy specification;
+- venue mechanics such as T+1, round lots, night sessions, rolls, margin, exercise, or assignment disappear into defaults;
+- the strategy is edited at the wrong framework seam;
+- a completed backtest is mistaken for proof.
+
+The five style skills own hypotheses, signals, state transitions, failure modes, and counter-tests. The three instrument skills own China-market constraints, framework mapping, and the smallest safe implementation. `verify-quant-strategy` owns evidence selection, bias checks, and explicit residual-risk reporting.
+
+## Composition
+
+```text
+User invokes $quant-strategy-builder
+                |
+                v
+       shared strategy specification
+                |
+      choose style + instrument skills
+                |
+            framework adapter
+                |
+         verification evidence
+```
+
+Styles: trend/momentum, mean reversion, factor/rotation, relative value/arbitrage, and volatility/options structures.
+
+Instrument implementations: China equities/ETFs, domestic futures, and listed options.
+
+Framework adapters remain on demand for vn.py, RQAlpha, TqSdk, qteasy, OptionForge, LEAN, Freqtrade, and Backtrader.
+
+## Examples
+
+- `Use $quant-strategy-builder to turn a CSI 300 mean-reversion idea into a testable strategy with historical universe, half-life, T+1, round lots, and out-of-sample evidence.`
+- `Use $quant-strategy-builder to implement a China futures trend strategy in vn.py with night sessions, contract rolls, multiplier, margin, fees, and focused backtests.`
+- `Use $quant-strategy-builder to design a 50ETF volatility-income strategy with contract selection, Greeks, roll rules, margin, assignment, and tail scenarios.`
+- `Use $quant-strategy-builder to map an ETF/index-futures relative-value strategy to the smallest editable surface and verify multi-leg risk.`
 
 More prompts live in [examples/prompt-gallery.md](examples/prompt-gallery.md).
 
-## Repository Layout
+## Repository layout
 
 ```text
 .
-|-- README.md
-|-- README_EN.md
-|-- AGENTS.md
-|-- examples/
-|   `-- prompt-gallery.md
-|-- scripts/
-|   `-- validate_skill.py
-|-- .github/workflows/
-|   `-- validate-skill.yml
-`-- skills/
-    `-- quant-strategy-builder/
-        |-- SKILL.md
-        |-- agents/openai.yaml
-        `-- references/
+|-- .codex-plugin/plugin.json
+|-- .claude-plugin/                 # Claude manifest and marketplace
+|-- .agents/plugins/marketplace.json
+|-- skills/                         # canonical behavior
+|   |-- quant-strategy-builder/     # manual router
+|   |-- design-*/                   # five style skills
+|   |-- implement-*/                # three instrument skills
+|   `-- verify-quant-strategy/
+|-- claude-skills/                  # Claude explicit-only wrappers
+|-- references/                     # contract, routing, and adapters
+|-- docs/research/                  # cited research notes
+`-- scripts/validate_skill.py
 ```
 
 ## Validate
 
-Run the repository-local validator before opening a PR:
-
 ```powershell
 python .\scripts\validate_skill.py
+python C:\Users\hungyuk\.codex\skills\.system\plugin-creator\scripts\validate_plugin.py .
+claude plugin validate .claude-plugin\plugin.json
+claude plugin validate .claude-plugin\marketplace.json
 ```
 
-## What Makes It Useful
-
-- It is not tied to one engine, but it still respects real framework seams.
-- The same core `SKILL.md` travels cleanly between Codex and Claude Code.
-- It now speaks more directly to China-market workflows across A-shares, ETFs, futures, and options, including common open-source stacks such as vn.py, RQAlpha, TqSdk, and qteasy.
-- It is small enough to install quickly, but opinionated enough to reduce agent drift.
-- It keeps human-facing positioning in the repo root and agent-facing rules inside the skill itself.
+See [docs/research/skill-composition-taxonomy.md](docs/research/skill-composition-taxonomy.md) for the composition research and [docs/research/mattpocock-skills-readme.md](docs/research/mattpocock-skills-readme.md) for the README design reference.

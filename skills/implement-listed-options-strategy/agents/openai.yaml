@@ -1,0 +1,6 @@
+interface:
+  display_name: "场内期权策略实现"
+  short_description: "把策略规格落到期权链、合约筛选、保证金和多腿执行路径"
+  default_prompt: "使用 $implement-listed-options-strategy 实现场内期权策略规格。"
+policy:
+  allow_implicit_invocation: false

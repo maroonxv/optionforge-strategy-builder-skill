@@ -1,0 +1,31 @@
+{
+  "name": "quant-strategy-builder",
+  "owner": {
+    "name": "maroonxv",
+    "email": "lauhungzoey@gmail.com"
+  },
+  "metadata": {
+    "description": "面向中国市场的可组合量化策略 skills",
+    "version": "2.0.0"
+  },
+  "plugins": [
+    {
+      "name": "quant-strategy-builder",
+      "description": "手动组合策略风格、标的实现与验证流程。",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./claude-skills/quant-strategy-builder",
+        "./claude-skills/design-trend-momentum-strategy",
+        "./claude-skills/design-mean-reversion-strategy",
+        "./claude-skills/design-factor-rotation-strategy",
+        "./claude-skills/design-relative-value-strategy",
+        "./claude-skills/design-volatility-options-strategy",
+        "./claude-skills/implement-cn-equity-etf-strategy",
+        "./claude-skills/implement-cn-futures-strategy",
+        "./claude-skills/implement-listed-options-strategy",
+        "./claude-skills/verify-quant-strategy"
+      ]
+    }
+  ]
+}

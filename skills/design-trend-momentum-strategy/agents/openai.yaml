@@ -1,0 +1,6 @@
+interface:
+  display_name: "趋势与动量策略设计"
+  short_description: "设计趋势、突破和时间序列动量逻辑并定义失效反证条件"
+  default_prompt: "使用 $design-trend-momentum-strategy 完成趋势或动量策略规格。"
+policy:
+  allow_implicit_invocation: false

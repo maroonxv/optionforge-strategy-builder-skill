@@ -1,0 +1,6 @@
+interface:
+  display_name: "均值回归策略设计"
+  short_description: "设计反转、区间回归和网格逻辑并验证回归假设是否成立"
+  default_prompt: "使用 $design-mean-reversion-strategy 完成均值回归策略规格。"
+policy:
+  allow_implicit_invocation: false

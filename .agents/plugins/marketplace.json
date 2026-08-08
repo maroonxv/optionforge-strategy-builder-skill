@@ -1,0 +1,20 @@
+{
+  "name": "quant-strategy-builder",
+  "interface": {
+    "displayName": "Quant Strategy Builder"
+  },
+  "plugins": [
+    {
+      "name": "quant-strategy-builder",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

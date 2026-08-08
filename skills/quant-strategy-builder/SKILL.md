@@ -1,118 +1,56 @@
 ---
 name: quant-strategy-builder
-description: Design, refine, debug, and verify China-market-first quantitative trading strategies across framework-agnostic research flows and common engines such as vn.py, RQAlpha, TqSdk, qteasy, LEAN, Freqtrade, Backtrader, and OptionForge. Use when an agent needs to translate a trading idea into strategy logic, configs, backtests, risk rules, framework adapters, or evidence-backed delivery.
+description: 手动编排中国市场量化策略设计、标的实现与验证的组合入口。
 ---
 
-# Quant Strategy Builder
+# 量化策略组合路由器
 
-Portable skill for Codex, Claude Code, and other `SKILL.md`-aware coding agents.
+把一次任务收敛为一份共享策略规格，并只加载完成该任务所需的专项 skill。默认采用中国市场约束；任务明确指向其他市场时，记录差异后使用兼容分支。
 
-Turn a trading idea into the smallest safe strategy change set. Prefer the framework's existing seams, keep trading logic explicit, and return verification evidence instead of intuition.
+## 入口门
 
-Default stance: be China-market-first unless the repo or task clearly targets another venue. Start from A-shares, ETFs, China futures, and exchange-listed options assumptions before reaching for US-market defaults.
+仅在用户显式调用 `$quant-strategy-builder` 时执行。处理策略设计、代码实现、框架迁移或验证；不执行券商账户操作、真实资金分配、收益承诺或合规判断。
 
-## When To Use
+先读取 [`../../references/strategy-spec.md`](../../references/strategy-spec.md)，创建并持续更新一份策略规格。规格可以保留在当前上下文；仅在用户要求或仓库已有约定时写入文件。
 
-Use this skill when the task involves any of the following:
+## 阶段一：消除高影响缺口
 
-- turning a strategy idea into code, config, tests, or backtest steps
-- refining entry, exit, universe, sizing, risk, hedging, or execution behavior
-- adapting a strategy to exchange rules such as T+1, lot size, price limits, contract rolls, margin, or exercise handling
-- porting a strategy between research or execution frameworks
-- debugging a backtest mismatch, signal regression, or risk-rule bug
-- producing structured delivery notes with assumptions, evidence, and next checks
+从仓库和任务中查明市场、交易所、标的、数据、时间粒度、允许的验证方式、风险边界和验收证据。只对会改变设计或实现路径的缺口提问，并逐项确认。低影响缺口采用保守默认值，在规格中标为“假设”。
 
-## When Not To Use
+完成条件：策略规格的“任务边界”和“高影响决策”无未处理项。
 
-Do not use this skill as the primary workflow for:
+## 阶段二：选择最小风格组合
 
-- discretionary market predictions with no code or research artifact
-- broker account actions, live capital allocation, or compliance/legal advice
-- data engineering work that does not affect strategy behavior
-- generic portfolio commentary that does not require strategy design
+按主要收益假设读取一个主风格；只有复合策略确有第二套独立信号机制时，才读取第二个并标明主次：
 
-## Start From Intent
+| 风格 | 专项 skill |
+| --- | --- |
+| 趋势、突破、时间序列动量 | [`../design-trend-momentum-strategy/SKILL.md`](../design-trend-momentum-strategy/SKILL.md) |
+| 反转、区间回归、网格 | [`../design-mean-reversion-strategy/SKILL.md`](../design-mean-reversion-strategy/SKILL.md) |
+| 横截面因子、排序、行业或 ETF 轮动 | [`../design-factor-rotation-strategy/SKILL.md`](../design-factor-rotation-strategy/SKILL.md) |
+| 配对、价差、基差、统计套利 | [`../design-relative-value-strategy/SKILL.md`](../design-relative-value-strategy/SKILL.md) |
+| 波动率、Greeks、期权收益结构 | [`../design-volatility-options-strategy/SKILL.md`](../design-volatility-options-strategy/SKILL.md) |
 
-1. Restate the request in strategy terms: market, exchange, instrument, universe, timeframe, signal, entry, exit, sizing, risk, execution, and observability.
-2. For China-market tasks, explicitly capture microstructure: T+1 vs T+0, round-lot or contract-multiplier rules, price limits, auctions, night sessions, margin, roll rules, and exercise or assignment handling.
-3. Identify whether the change is research-only, config-first, code-first, data-pipeline-first, or porting between frameworks.
-4. Ask what "done" looks like in evidence terms: unit tests, backtests, parameter tables, benchmark comparison, or dry-run logs.
-5. Keep the change surface small. Prefer parameters and existing extension points before inventing new abstractions.
+完成条件：每个选中风格都已写明假设、信号、状态转换、失效条件和反证测试。
 
-## China-Market Checkpoints
+## 阶段三：选择标的实现
 
-When the task touches mainland China markets, treat these as first-class design inputs rather than afterthoughts:
+按实际交易腿读取一个或多个实现 skill：
 
-- **A-shares / ETFs**: trading calendar, opening and closing auctions, 100-share round lots, T+1 selling constraints, suspensions, ST treatment, and limit-up or limit-down behavior
-- **China futures**: dominant-contract choice, roll trigger, day and night sessions, multiplier, margin, fee model, delivery month boundaries, and exchange-specific sessions
-- **Exchange-listed options**: underlying mapping, contract multiplier, expiration ladder, strike filtering, covered vs margin requirements, exercise style, assignment or exercise flow, and hedge linkage to ETF or futures underlyings
-- **Data stack**: source, adjustment method, dominant-contract stitching, survivorship handling, and whether the backtest only sees data available at decision time
-- **Execution realism**: commissions, slippage, queueing, price-limit behavior, and whether validation distinguishes research assumptions from executable production behavior
+| 标的 | 专项 skill |
+| --- | --- |
+| A 股或 ETF | [`../implement-cn-equity-etf-strategy/SKILL.md`](../implement-cn-equity-etf-strategy/SKILL.md) |
+| 国内期货 | [`../implement-cn-futures-strategy/SKILL.md`](../implement-cn-futures-strategy/SKILL.md) |
+| 场内期权 | [`../implement-listed-options-strategy/SKILL.md`](../implement-listed-options-strategy/SKILL.md) |
 
-## Detect The Active Framework
+多资产策略组合多个实现 skill，不创建“风格 × 标的 × 框架”的交叉 skill。框架检测和最小代码改动由选中的标的实现 skill 完成。
 
-Check the workspace before editing:
+完成条件：所有交易腿的市场制度、数据语义、订单生命周期和代码落点均已进入策略规格。
 
-- **VeighNa / vn.py**: `from vnpy...`, `CtaTemplate`, `BarGenerator`, `ArrayManager`, `vnpy_ctp`, `vnpy_ctastrategy`, or `MainEngine`
-- **RQAlpha**: `rqalpha`, `__config__`, `init`, `before_trading`, `handle_bar`, `scheduler`, or `rqalpha run`
-- **TqSdk**: `from tqsdk import TqApi`, `TargetPosTask`, `get_kline_serial`, `insert_order`, `TqBacktest`, or `TqSim`
-- **qteasy**: `import qteasy as qt`, `qt.configure`, `realize()`, `get_data()`, local data stores, or strategy-combination configs
-- **AKShare / Tushare / RQData research stack**: data-fetch notebooks or research scripts with no execution engine; treat these as custom research repos and identify where execution logic is supposed to live before editing
-- **OptionForge**: repo naming, docs, or task wording clearly indicate OptionForge; then load the dedicated adapter reference before editing
-- **LEAN**: `AlgorithmImports.py`, `*.csproj`, `QuantConnect/`, `Research.ipynb`, or `QCAlgorithm` subclasses
-- **Freqtrade**: `freqtrade/`, `user_data/strategies/`, `config.json`, `IStrategy` subclasses
-- **Backtrader**: `bt.Strategy`, `Cerebro`, `backtrader` imports, `strategies/` or notebook-based research
-- **Unknown / custom stack**: infer the architecture from strategy classes, config files, and test entrypoints before changing anything
+## 阶段四：验证与交付
 
-If a framework is detected, load only the matching adapter file. If the workspace is custom, stay framework-agnostic and map behavior to the repo's nearest strategy seams.
+始终读取并执行 [`../verify-quant-strategy/SKILL.md`](../verify-quant-strategy/SKILL.md)。设计类任务验证规格完整性；实现类任务再验证测试、回测、框架启动和市场约束。
 
-## Default Edit Loop
+验证失败、无法运行或证据不足时继续交付，但必须把结果标为“未证实”或“验证失败”，列出失败证据、影响和下一步；不得把它表述为通过。
 
-1. Read the strategy source of truth first: strategy module, config, tests, and any task-specific docs.
-2. Translate the request into a checklist for market structure, universe, data, signal, sizing, risk, execution, and evidence.
-3. Verify the market-specific constraints before changing signal logic: session boundaries, lot size or multiplier, T+1, price limits, margin, roll, and exercise assumptions.
-4. Prefer config or strategy-parameter changes when the behavior is already exposed.
-5. Keep data-source assumptions explicit, especially when using AKShare, Tushare, RQData, or stitched continuous futures data.
-6. Put trading decisions in strategy or domain logic, not in CLI glue, notebooks, or unrelated infrastructure.
-7. Add or update the smallest focused test or backtest harness near the affected strategy seam.
-8. Run the narrowest verification loop that can prove the change.
-9. Summarize what changed, what evidence ran, and what assumptions still matter.
-
-## Verification Expectations
-
-Use the smallest combination that proves the behavior:
-
-- unit or component tests for signal, sizing, risk, and adapter logic
-- focused backtests when the change affects trading outcomes or parameter sensitivity
-- smoke validation for config loading, strategy registration, or framework boot
-- market-structure checks for T+1, lot size, roll logic, session filters, exercise handling, or price-limit behavior when relevant
-- artifact summaries with metrics, benchmark deltas, and known data caveats
-
-Prefer structured outputs and saved artifacts over raw console narration.
-
-## Delivery Checklist
-
-Every delivery should state:
-
-- which framework was detected, or that the repo was treated as custom
-- which market, exchange, data source, and adjustment or continuous-contract assumptions were used
-- which strategy files, configs, and tests were used as source of truth
-- whether the change was config-first, code-first, or adapter-focused
-- which verification steps ran and whether they passed
-- which assumptions, skipped checks, or data limitations remain
-
-## Load References On Demand
-
-Read only the file that matches the job:
-
-1. `references/strategy-design-workflow.md` for framework-agnostic strategy decomposition and implementation planning
-2. `references/validation-matrix.md` for matching changes to the cheapest convincing proof
-3. `references/prompt-map.md` for China-market-first strategy archetypes and reusable prompt starters
-4. `references/vnpy-adapter.md` when the repo is VeighNa / vn.py based
-5. `references/rqalpha-adapter.md` when the repo is RQAlpha based
-6. `references/tqsdk-adapter.md` when the repo is TqSdk based
-7. `references/qteasy-adapter.md` when the repo is qteasy based
-8. `references/optionforge-adapter.md` when the repo is clearly OptionForge-shaped
-9. `references/lean-adapter.md` when the repo is QuantConnect / LEAN based
-10. `references/freqtrade-adapter.md` when the repo is Freqtrade based
-11. `references/backtrader-adapter.md` when the repo is Backtrader based
+完成条件：交付明确列出所选 skills、框架、数据与市场假设、改动文件、已运行证据、未运行检查和残余风险。

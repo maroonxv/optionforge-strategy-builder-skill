@@ -1,0 +1,6 @@
+interface:
+  display_name: "A股与ETF策略实现"
+  short_description: "把策略规格落到A股或ETF交易制度、框架代码和最小验证"
+  default_prompt: "使用 $implement-cn-equity-etf-strategy 实现 A 股或 ETF 策略规格。"
+policy:
+  allow_implicit_invocation: false

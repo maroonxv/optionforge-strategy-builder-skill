@@ -1,0 +1,6 @@
+interface:
+  display_name: "因子与轮动策略设计"
+  short_description: "设计横截面因子、排序选股及行业或ETF轮动规则和反证"
+  default_prompt: "使用 $design-factor-rotation-strategy 完成因子或轮动策略规格。"
+policy:
+  allow_implicit_invocation: false

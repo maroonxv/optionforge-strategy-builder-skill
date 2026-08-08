@@ -1,41 +1,41 @@
-# Prompt Gallery
+# 提示词图库
 
-These prompts are written for direct reuse in skill-aware coding agents such as Codex and Claude Code. The default framing is China-market-first; replace framework, exchange, and contract details to match your repo.
+默认先显式调用主路由器。Codex 使用 `$quant-strategy-builder`；Claude Code 将同一任务交给 `/quant-strategy-builder:quant-strategy-builder`。
 
-If you want explicit invocation, use `$quant-strategy-builder` in Codex or ask Claude Code to use the `quant-strategy-builder` skill with the same task text.
+## 趋势与动量
 
-## Generic Research
+- `使用 $quant-strategy-builder，在 vn.py 中实现螺纹钢趋势跟随策略，明确突破信号、日夜盘、主力换月、保证金、手续费和趋势失效测试。`
+- `使用 $quant-strategy-builder，把这个 ETF 突破研究脚本迁移到 RQAlpha，保留无前视信号并补充 T+1、整手和成本后回测。`
 
-- `使用 quant-strategy-builder skill，把一个沪深300成分股均值回归想法整理成具体方案，补齐标的池、z-score 进出场、T+1 约束、仓位规则和最小回测计划。`
-- `使用 quant-strategy-builder skill，审查这个策略仓库，判断标的池、数据、信号、仓位和执行逻辑是否清晰分层，还是混在一起。`
-- `使用 quant-strategy-builder skill，把这个商品期货突破策略从 notebook 迁移成可维护的策略代码，并补上明确测试和验证步骤。`
+## 均值回归
 
-## VeighNa / vn.py
+- `使用 $quant-strategy-builder，把沪深300成分股均值回归想法收敛成可测试规格，定义 z-score、半衰期、退出、单边失效和历史成分。`
+- `使用 $quant-strategy-builder，为这个 qteasy ETF 网格策略补齐区间失效、T+1、交易批量、费用和样本外验证。`
 
-- `使用 quant-strategy-builder skill，为 vn.py CTA 策略实现一套螺纹钢主力合约趋势跟随逻辑，明确主力切换、夜盘过滤、手续费、滑点和风控参数。`
-- `使用 quant-strategy-builder skill，改造这个 vn.py 项目里的 50ETF 期权策略，补齐行权价筛选、到期梯度、备兑约束和回测证据。`
+## 因子与轮动
 
-## RQAlpha
+- `使用 $quant-strategy-builder，在 RQAlpha 中实现 A 股质量加动量双因子策略，处理披露时点、历史 universe、中性化、换手和 analyser 证据。`
+- `使用 $quant-strategy-builder，设计行业 ETF 轮动策略，明确排序、缓冲区、调仓频率、并列值和市场状态分层。`
 
-- `使用 quant-strategy-builder skill，在这个 RQAlpha 项目里做一个 A 股 ETF 轮动策略，要求明确 scheduler、sys_risk 约束和 analyser 输出。`
-- `使用 quant-strategy-builder skill，把这个 RQAlpha 股票策略扩展成股票加股指期货对冲方案，并验证账户模型、调仓节奏和风险指标。`
+## 相对价值与套利
 
-## TqSdk
+- `使用 $quant-strategy-builder，设计 ETF 与股指期货基差策略，定义对冲比、换月、保证金、腿风险、同步成交和净成本后反证。`
+- `使用 $quant-strategy-builder，在 TqSdk 中实现商品跨期价差策略，处理日夜盘、平今、交割月、部分成交和关系断裂。`
 
-- `使用 quant-strategy-builder skill，为这个 TqSdk 期货策略加上夜盘过滤、开平仓节奏和 TqBacktest 验证，并检查 TargetPosTask 是否适合当前执行逻辑。`
-- `使用 quant-strategy-builder skill，基于 TqSdk 给中证1000股指期货做一个日内突破策略，要求包含交易时段、止损、手续费和回测证据。`
+## 波动率与期权结构
 
-## qteasy
+- `使用 $quant-strategy-builder，为 50ETF 期权设计备兑策略，明确到期和行权价筛选、Greeks、移仓、指派、保证金和尾部情景。`
+- `使用 $quant-strategy-builder，在 OptionForge 中实现 ETF 期权波动率结构，保持可编辑边界并报告 validate、focus test 和 backtest 证据。`
 
-- `使用 quant-strategy-builder skill，改造这个 qteasy A 股策略，让它显式处理 T+1、trade_batch_size=100、费用模型和 use_latest_data_cycle 设定。`
-- `使用 quant-strategy-builder skill，为这个 qteasy 项目组合两个 A 股选股策略，并说明多策略信号如何合并、回测如何验证。`
+## 框架迁移与验证
 
-## OptionForge
+- `使用 $quant-strategy-builder，把这个 Backtrader A 股择时策略迁移到 LEAN，对齐信号、费用、T+1、自定义交易日历和基准产物。`
+- `使用 $quant-strategy-builder，只验证这个策略，不改逻辑；检查前视、幸存者偏差、费用滑点、市场约束和未证实结论。`
 
-- `使用 quant-strategy-builder skill，在 OptionForge 中落地一个上证50ETF期权收入策略，保持在可编辑范围内，并报告 validate、focus test 和 backtest 证据。`
-- `使用 quant-strategy-builder skill，把这个中国 ETF 期权思路映射到正确的 OptionForge config、domain-service 和 test surfaces，再开始修改。`
+## 直接调用专项 skill
 
-## Compatibility Engines
+高级用户可绕过路由器调用单一专项 skill，例如：
 
-- `Use the quant-strategy-builder skill to adapt this Backtrader A-share timing strategy so it respects round lots, T+1 assumptions, and explicit analyzer output.`
-- `Use the quant-strategy-builder skill to port a China-market ETF options idea into LEAN while keeping strike selection, exercise handling, and evidence explicit.`
+- `使用 $design-factor-rotation-strategy 审查这份因子规格的历史成分与反证。`
+- `使用 $implement-cn-futures-strategy 把既有策略规格映射到当前 TqSdk 仓库。`
+- `使用 $verify-quant-strategy 为这次阈值改动选择最低成本的可信证据。`

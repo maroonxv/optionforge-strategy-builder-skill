@@ -1,4 +1,6 @@
 interface:
   display_name: "Quant Strategy Builder"
-  short_description: "China-market-first quant strategy design and verification."
-  default_prompt: "Use $quant-strategy-builder to design or adapt a China-market quantitative trading strategy, update the right files, and verify it with evidence."
+  short_description: "手动组合策略风格、标的实现与验证流程的中国市场量化入口"
+  default_prompt: "使用 $quant-strategy-builder 把中国市场策略想法路由到正确的设计、实现和验证 skills。"
+policy:
+  allow_implicit_invocation: false
